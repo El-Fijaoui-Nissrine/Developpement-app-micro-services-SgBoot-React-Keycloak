@@ -1,0 +1,124 @@
+.commandes-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.commandes-container .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.commandes-container .page-header h1 {
+  font-size: 2rem;
+  color: #1e293b;
+  margin: 0;
+}
+
+.commandes-count {
+  background-color: #f1f5f9;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.commandes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.commande-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  transition: all 0.2s;
+}
+
+.commande-card:hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.commande-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.commande-info h3 {
+  font-size: 1.25rem;
+  color: #1e293b;
+  margin: 0 0 0.5rem 0;
+}
+
+.commande-date {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.commande-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.commande-summary {
+  flex: 1;
+}
+
+.commande-summary p {
+  margin: 0.5rem 0;
+  color: #64748b;
+}
+
+.commande-montant {
+  font-size: 1.25rem;
+  color: #1e293b;
+}
+
+.commande-details {
+  padding: 1.5rem;
+}
+
+.detail-section {
+  margin-bottom: 2rem;
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.detail-section h3 {
+  font-size: 1.125rem;
+  color: #1e293b;
+  margin-bottom: 1rem;
+}
+
+.filter-bar {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .commandes-container {
+    padding: 1rem;
+  }
+
+  .commande-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .commande-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

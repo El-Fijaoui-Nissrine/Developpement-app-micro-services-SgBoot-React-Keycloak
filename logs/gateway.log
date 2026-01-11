@@ -1,0 +1,162 @@
+2026-01-10T17:53:17.591+01:00  INFO 13572 --- [api-gateway] [main] c.e.g.GatewayServiceApplication          : Starting GatewayServiceApplication using Java 23.0.1 with PID 13572 (C:\Users\ThinkPad\Downloads\miniProjetSpBootReactKeycloak\gateway-service\target\classes started by ThinkPad in C:\Users\ThinkPad\Downloads\miniProjetSpBootReactKeycloak)
+2026-01-10T17:53:17.596+01:00  INFO 13572 --- [api-gateway] [main] c.e.g.GatewayServiceApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-01-10T17:53:24.412+01:00  INFO 13572 --- [api-gateway] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=c176aa37-5320-31e3-a748-9a13c37096a9
+2026-01-10T17:53:26.007+01:00  INFO 13572 --- [api-gateway] [main] c.e.g.config.SecurityConfig              : CORS Configuration initialisée
+2026-01-10T17:53:26.482+01:00  INFO 13572 --- [api-gateway] [main] c.e.g.config.SecurityConfig              : JWT Authentication Converter configuré avec succès
+2026-01-10T17:53:26.483+01:00  INFO 13572 --- [api-gateway] [main] c.e.g.config.SecurityConfig              : Configuration de sécurité Gateway initialisée
+2026-01-10T17:53:27.476+01:00  WARN 13572 --- [api-gateway] [main] GatewayClassPathWarningAutoConfiguration : 
+
+**********************************************************
+
+The artifact spring-cloud-gateway-server is deprecated. It will be removed in the next major release. Please add spring-cloud-gateway-server-webflux dependency.
+
+**********************************************************
+
+
+2026-01-10T17:53:28.540+01:00  INFO 13572 --- [api-gateway] [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-01-10T17:53:28.847+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.gateway.config.GatewayProperties   : Routes supplied from Gateway Properties: [RouteDefinition{id='product-service', predicates=[PredicateDefinition{name='Path', args={_genkey_0=/api/produits/**}}], filters=[FilterDefinition{name='TokenRelay', args={}}, FilterDefinition{name='RemoveRequestHeader', args={_genkey_0=Cookie}}], uri=http://microservice-produit:8081, order=0, metadata={}, enabled=true}, RouteDefinition{id='order-service', predicates=[PredicateDefinition{name='Path', args={_genkey_0=/api/commandes/**}}], filters=[FilterDefinition{name='TokenRelay', args={}}, FilterDefinition{name='RemoveRequestHeader', args={_genkey_0=Cookie}}], uri=http://microservice-commande:8082, order=0, metadata={}, enabled=true}, RouteDefinition{id='keycloak', predicates=[PredicateDefinition{name='Path', args={_genkey_0=/realms/**}}], filters=[FilterDefinition{name='RemoveRequestHeader', args={_genkey_0=Cookie}}], uri=http://keycloak:8080, order=0, metadata={}, enabled=true}]
+2026-01-10T17:53:29.476+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-01-10T17:53:29.477+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-01-10T17:53:29.477+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-01-10T17:53:29.477+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-01-10T17:53:29.478+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-01-10T17:53:29.478+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-01-10T17:53:29.478+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-01-10T17:53:29.479+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-01-10T17:53:29.479+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-01-10T17:53:29.479+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-01-10T17:53:29.479+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-01-10T17:53:29.480+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-01-10T17:53:29.481+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-01-10T17:53:29.481+01:00  INFO 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-01-10T17:53:30.011+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.w.r.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2026-01-10T17:53:31.272+01:00  INFO 13572 --- [api-gateway] [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-01-10T17:53:31.445+01:00  INFO 13572 --- [api-gateway] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-01-10T17:53:31.648+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.w.r.r.m.a.ControllerMethodResolver   : ControllerAdvice beans: none
+2026-01-10T17:53:31.855+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.w.s.adapter.HttpWebHandlerAdapter    : enableLoggingRequestDetails='false': form data and headers will be masked to prevent unsafe logging of potentially sensitive data
+2026-01-10T17:53:32.179+01:00  WARN 13572 --- [api-gateway] [main] s.w.s.StarterDeprecatedAutoConfiguration : 
+
+**********************************************************
+
+spring-cloud-starter-gateway is deprecated. It will be removed in the next major release. Please use spring-cloud-starter-gateway-server-webflux instead.
+
+**********************************************************
+
+
+2026-01-10T17:53:32.821+01:00  INFO 13572 --- [api-gateway] [main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8080 (http)
+2026-01-10T17:53:33.843+01:00  INFO 13572 --- [api-gateway] [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-01-10T17:53:34.878+01:00  INFO 13572 --- [api-gateway] [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-01-10T17:53:34.962+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service applying {_genkey_0=/api/produits/**} to Path
+2026-01-10T17:53:35.007+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service applying filter {} to TokenRelay
+2026-01-10T17:53:35.018+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition product-service applying filter {_genkey_0=Cookie} to RemoveRequestHeader
+2026-01-10T17:53:35.043+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: product-service
+2026-01-10T17:53:35.044+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition order-service applying {_genkey_0=/api/commandes/**} to Path
+2026-01-10T17:53:35.047+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition order-service applying filter {} to TokenRelay
+2026-01-10T17:53:35.048+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition order-service applying filter {_genkey_0=Cookie} to RemoveRequestHeader
+2026-01-10T17:53:35.051+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: order-service
+2026-01-10T17:53:35.051+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition keycloak applying {_genkey_0=/realms/**} to Path
+2026-01-10T17:53:35.054+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition keycloak applying filter {_genkey_0=Cookie} to RemoveRequestHeader
+2026-01-10T17:53:35.056+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : RouteDefinition matched: keycloak
+2026-01-10T17:53:35.065+01:00 DEBUG 13572 --- [api-gateway] [main] o.s.c.g.filter.GatewayMetricsFilter      : New routes count: 3
+2026-01-10T17:53:35.069+01:00  INFO 13572 --- [api-gateway] [main] c.e.g.GatewayServiceApplication          : Started GatewayServiceApplication in 22.583 seconds (process running for 26.063)
+2026-01-10T17:53:35.081+01:00  WARN 13572 --- [api-gateway] [main] ServerWebfluxPropertiesMigrationListener : 
+The use of configuration keys that have been renamed was found in the environment:
+
+Property source 'Config resource 'class path resource [application.yml]' via location 'optional:classpath:/'':
+	Key: spring.cloud.gateway.routes[0].id
+		Line: 30
+		Replacement: spring.cloud.gateway.server.webflux.routes[0].id
+	Key: spring.cloud.gateway.routes[0].uri
+		Line: 31
+		Replacement: spring.cloud.gateway.server.webflux.routes[0].uri
+	Key: spring.cloud.gateway.routes[0].predicates[0]
+		Line: 33
+		Replacement: spring.cloud.gateway.server.webflux.routes[0].predicates[0]
+	Key: spring.cloud.gateway.routes[0].filters[0]
+		Line: 35
+		Replacement: spring.cloud.gateway.server.webflux.routes[0].filters[0]
+	Key: spring.cloud.gateway.routes[0].filters[1]
+		Line: 36
+		Replacement: spring.cloud.gateway.server.webflux.routes[0].filters[1]
+	Key: spring.cloud.gateway.routes[1].id
+		Line: 39
+		Replacement: spring.cloud.gateway.server.webflux.routes[1].id
+	Key: spring.cloud.gateway.routes[1].uri
+		Line: 40
+		Replacement: spring.cloud.gateway.server.webflux.routes[1].uri
+	Key: spring.cloud.gateway.routes[1].predicates[0]
+		Line: 42
+		Replacement: spring.cloud.gateway.server.webflux.routes[1].predicates[0]
+	Key: spring.cloud.gateway.routes[1].filters[0]
+		Line: 44
+		Replacement: spring.cloud.gateway.server.webflux.routes[1].filters[0]
+	Key: spring.cloud.gateway.routes[1].filters[1]
+		Line: 45
+		Replacement: spring.cloud.gateway.server.webflux.routes[1].filters[1]
+	Key: spring.cloud.gateway.routes[2].id
+		Line: 48
+		Replacement: spring.cloud.gateway.server.webflux.routes[2].id
+	Key: spring.cloud.gateway.routes[2].uri
+		Line: 49
+		Replacement: spring.cloud.gateway.server.webflux.routes[2].uri
+	Key: spring.cloud.gateway.routes[2].predicates[0]
+		Line: 51
+		Replacement: spring.cloud.gateway.server.webflux.routes[2].predicates[0]
+	Key: spring.cloud.gateway.routes[2].filters[0]
+		Line: 53
+		Replacement: spring.cloud.gateway.server.webflux.routes[2].filters[0]
+
+
+Each configuration key has been temporarily mapped to its replacement for your convenience. To silence this warning, please update your configuration to use the new keys.
+
+2026-01-10T17:53:35.089+01:00  WARN 13572 --- [api-gateway] [main] o.s.b.c.p.m.PropertiesMigrationListener  : 
+The use of configuration keys that have been renamed was found in the environment:
+
+Property source 'Config resource 'class path resource [application.yml]' via location 'optional:classpath:/'':
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].allowedorigins[0]
+		Line: 15
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].allowedorigins[0]
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].allowedorigins[1]
+		Line: 16
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].allowedorigins[1]
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].allowedmethods[0]
+		Line: 18
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].allowedmethods[0]
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].allowedmethods[1]
+		Line: 19
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].allowedmethods[1]
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].allowedmethods[2]
+		Line: 20
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].allowedmethods[2]
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].allowedmethods[3]
+		Line: 21
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].allowedmethods[3]
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].allowedmethods[4]
+		Line: 22
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].allowedmethods[4]
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].allowedheaders
+		Line: 23
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].allowedheaders
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].allowcredentials
+		Line: 24
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].allowcredentials
+	Key: spring.cloud.gateway.globalcors.cors-configurations[/**].maxage
+		Line: 25
+		Replacement: spring.cloud.gateway.server.webflux.globalcors.cors-configurations[/**].maxage
+
+
+Each configuration key has been temporarily mapped to its replacement for your convenience. To silence this warning, please update your configuration to use the new keys.
+
+2026-01-10T17:53:35.091+01:00 ERROR 13572 --- [api-gateway] [main] o.s.b.c.p.m.PropertiesMigrationListener  : 
+The use of configuration keys that are no longer supported was found in the environment:
+
+Property source 'Config resource 'class path resource [application.yml]' via location 'optional:classpath:/'':
+	Key: management.endpoint.gateway.enabled
+		Line: 91
+		Reason: Replacement key 'management.endpoint.gateway.access' uses an incompatible target type
+
+
+Please refer to the release notes or reference guide for potential alternatives.
+
+2026-01-10T17:53:52.220+01:00  INFO 13572 --- [api-gateway] [SpringApplicationShutdownHook] o.s.b.w.embedded.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-10T17:53:52.225+01:00  INFO 13572 --- [api-gateway] [netty-shutdown] o.s.b.w.embedded.netty.GracefulShutdown  : Graceful shutdown complete

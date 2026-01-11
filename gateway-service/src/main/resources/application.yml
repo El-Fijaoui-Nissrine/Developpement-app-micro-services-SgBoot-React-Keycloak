@@ -1,0 +1,90 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      # Configuration globale CORS
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+      # Routes vers les micro-services
+      routes:
+        # Route vers le micro-service Produit
+        - id: product-service
+          uri: http://microservice-produit:8081
+          predicates:
+            - Path=/api/produits/**
+          filters:
+            - RemoveRequestHeader=Cookie
+            - AddRequestHeader=Authorization, #{request.headers.Authorization}
+
+        # Route vers le micro-service Commande
+        - id: order-service
+          uri: http://microservice-commande:8082
+          predicates:
+            - Path=/api/commandes/**
+          filters:
+            - RemoveRequestHeader=Cookie
+            - AddRequestHeader=Authorization, #{request.headers.Authorization}
+
+        # Route vers Keycloak (pour l'authentification depuis le frontend)
+        - id: keycloak
+          uri: http://keycloak:8080
+          predicates:
+            - Path=/realms/**
+          filters:
+            - RemoveRequestHeader=Cookie
+
+      # Configuration par défaut
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+
+  # Configuration OAuth2
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8080/realms/entreprise-realm
+          jwk-set-uri: http://keycloak:8080/realms/entreprise-realm/protocol/openid-connect/certs
+
+
+
+# Logging
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+  file:
+    name: logs/gateway.log
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway,metrics
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
