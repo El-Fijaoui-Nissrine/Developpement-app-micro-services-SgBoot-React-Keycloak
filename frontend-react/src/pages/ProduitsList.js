@@ -140,7 +140,12 @@ const ProduitsList = () => {
         }))
       };
 
-      console.log('Envoi de la commande:', commandeData);
+      console.log('🔍 DEBUG - Commande à envoyer:');
+      console.log('Nombre d\'articles:', panier.length);
+      console.log('Données brutes du panier:', panier);
+      console.log('Payload formaté:', JSON.stringify(commandeData, null, 2));
+      console.log('Token présent:', !!localStorage.getItem('token'));
+
       const response = await commandeService.create(commandeData);
 
       alert('✅ Commande créée avec succès!');

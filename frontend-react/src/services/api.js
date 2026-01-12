@@ -44,7 +44,8 @@ axiosInstance.interceptors.response.use(
     console.error('API Error:', {
       status: error.response?.status,
       url: error.config?.url,
-      message: error.message
+      message: error.message,
+      data: error.response?.data
     });
 
     if (error.response?.status === 401 && !originalRequest._retry) {
@@ -82,22 +83,38 @@ export const produitService = {
 
   getById: (id) => {
     console.log('Fetching product:', id);
-    return axiosInstance.get(`/produits/${id}`); // ✅ Corrigé
+    return axiosInstance.get(`/produits/${id}`);
   },
 
   create: (produit) => {
     console.log('Creating product:', produit);
-    return axiosInstance.post('/produits', produit);
+    // ✅ S'assurer que les données sont au bon format pour le backend
+    const payload = {
+      name: produit.name,
+      description: produit.description,
+      price: parseFloat(produit.price),
+      quantity: parseInt(produit.quantity)
+    };
+    console.log('Product payload:', payload);
+    return axiosInstance.post('/produits', payload);
   },
 
   update: (id, produit) => {
     console.log('Updating product:', id);
-    return axiosInstance.put(`/produits/${id}`, produit); // ✅ Corrigé
+    // ✅ S'assurer que les données sont au bon format pour le backend
+    const payload = {
+      name: produit.name,
+      description: produit.description,
+      price: parseFloat(produit.price),
+      quantity: parseInt(produit.quantity)
+    };
+    console.log('Product update payload:', payload);
+    return axiosInstance.put(`/produits/${id}`, payload);
   },
 
   delete: (id) => {
     console.log('Deleting product:', id);
-    return axiosInstance.delete(`/produits/${id}`); // ✅ Corrigé
+    return axiosInstance.delete(`/produits/${id}`);
   }
 };
 
@@ -115,12 +132,47 @@ export const commandeService = {
 
   getById: (id) => {
     console.log('Fetching order:', id);
-    return axiosInstance.get(`/commandes/${id}`); // ✅ Corrigé
+    return axiosInstance.get(`/commandes/${id}`);
   },
 
-  create: (commande) => {
-    console.log('Creating order:', commande);
-    return axiosInstance.post('/commandes', commande);
+  create: (commandeData) => {
+    // ✅ VALIDATION ET FORMATAGE STRICT
+    console.log('🔍 Creating order - Input:', commandeData);
+
+    // Vérifier que lignes existe et n'est pas vide
+    if (!commandeData.lignes || !Array.isArray(commandeData.lignes) || commandeData.lignes.length === 0) {
+      console.error('❌ Erreur: lignes manquantes ou vides');
+      return Promise.reject(new Error('La commande doit contenir au moins un produit'));
+    }
+
+    // ✅ FORMAT EXACT attendu par le backend:
+    // { lignes: [{ produitId: Long, quantite: Integer }] }
+    const payload = {
+      lignes: commandeData.lignes.map((ligne, index) => {
+        // Validation de chaque ligne
+        if (!ligne.produitId || ligne.produitId <= 0) {
+          console.error(`❌ Ligne ${index}: produitId invalide`, ligne);
+          throw new Error(`Ligne ${index}: ID produit invalide`);
+        }
+        if (!ligne.quantite || ligne.quantite < 1) {
+          console.error(`❌ Ligne ${index}: quantite invalide`, ligne);
+          throw new Error(`Ligne ${index}: Quantité invalide`);
+        }
+
+        return {
+          produitId: parseInt(ligne.produitId),  // ✅ S'assurer que c'est un nombre
+          quantite: parseInt(ligne.quantite)      // ✅ S'assurer que c'est un nombre
+        };
+      })
+    };
+
+    console.log('✅ Order payload formatted:', JSON.stringify(payload, null, 2));
+    console.log('📊 Payload summary:', {
+      nombreLignes: payload.lignes.length,
+      lignes: payload.lignes.map(l => `Produit ${l.produitId}: ${l.quantite}x`)
+    });
+
+    return axiosInstance.post('/commandes', payload);
   }
 };
 
